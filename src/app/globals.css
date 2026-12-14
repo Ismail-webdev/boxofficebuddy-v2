@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Colour tokens. Dark is the default; [data-theme="light"] swaps them.
+   Components use the Tailwind names below (bg-bg, text-muted, bg-accent…),
+   so changing a value here restyles the whole app. */
+:root,
+[data-theme="dark"] {
+  --bg: #0b0d12;
+  --surface: #141820;
+  --surface-2: #1c212b;
+  --border: #252b37;
+  --fg: #f4f5f7;
+  --muted: #8b93a5;
+  --accent: #f5b83d;
+  --accent-fg: #17130a;
+  --good: #3ecf75;
+  --warn: #f5b83d;
+  --bad: #f0605a;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --surface-2: #eceef2;
+  --border: #dde0e7;
+  --fg: #12151c;
+  --muted: #5b6273;
+  --accent: #e9a722;
+  --accent-fg: #17130a;
+  --good: #1f9d55;
+  --warn: #c98a0c;
+  --bad: #d64541;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Horizontal rows scroll without a visible scrollbar; arrows and swipe do the work. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shimmer used by loading skeletons. */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 6%, transparent), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Horizontal rows: items start in line with the page container (max-w-7xl + gutter)
+   but scroll all the way to the screen edge, as in the design. */
+.row-bleed {
+  --gutter: 1rem;
+  --inset: max(var(--gutter), calc((100% - 80rem) / 2 + var(--gutter)));
+  padding-inline: var(--inset);
+  scroll-padding-inline: var(--inset);
+}
+@media (min-width: 40rem) {
+  .row-bleed {
+    --gutter: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .row-bleed {
+    --gutter: 2.5rem;
+  }
+}
